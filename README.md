@@ -70,8 +70,8 @@ The heavy data pulls (GSC, GA4, Semrush) and validation logic live in Python. Cl
 ## Installation
 
 ```bash
-git clone https://github.com/indexcraft/seo-recurring-ops.git
-cd seo-recurring-ops
+git clone https://github.com/indexcraft/seo-ops.git
+cd seo-ops
 pip install -r requirements.txt
 cp .env.example .env        # fill in your keys
 cp config/config.example.yaml config/config.yaml   # edit jobs/params
@@ -170,7 +170,7 @@ If `ANTHROPIC_API_KEY` isn't set or the API call fails, it falls back to the tas
 ## Project structure
 
 ```
-seo-recurring-ops/
+seo-ops/
 ├── config/
 │   └── config.example.yaml
 ├── seo_ops/
