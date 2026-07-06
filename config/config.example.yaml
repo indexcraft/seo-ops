@@ -1,0 +1,74 @@
+global:
+  timezone: "Asia/Kolkata"
+  output_dir: "./reports"
+  slack_webhook_url: "${SLACK_WEBHOOK_URL}"
+  claude_api_key: "${ANTHROPIC_API_KEY}"
+  claude_model: "claude-sonnet-4-6"
+  smtp:
+    host: "smtp.gmail.com"
+    port: 587
+    use_tls: true
+    username: "${SMTP_USERNAME}"
+    password: "${SMTP_PASSWORD}"
+    from: "seo-ops@yourdomain.com"
+    to: "you@yourdomain.com"
+
+jobs:
+  - name: weekly_indexation_check
+    task: indexation_check
+    schedule: "0 9 * * MON"     # every Monday 9am
+    notify: ["slack", "file"]
+    summarize_with_claude: true
+    params:
+      site_url: "https://indexcraft.in/"
+      credentials_path: "./secrets/gsc-service-account.json"
+      urls:
+        - "https://indexcraft.in/blog/example-post-1"
+        - "https://indexcraft.in/blog/example-post-2"
+
+  - name: structured_data_pre_publish
+    task: structured_data_audit
+    schedule: "*/30 * * * *"    # every 30 min (or trigger via webhook instead)
+    notify: ["slack"]
+    summarize_with_claude: false
+    params:
+      urls:
+        - "https://indexcraft.in/blog/example-post-1"
+      timeout: 15
+
+  - name: monthly_content_decay
+    task: content_decay_scan
+    schedule: "0 8 1 * *"       # 1st of every month, 8am
+    notify: ["slack", "file"]
+    summarize_with_claude: true
+    params:
+      property_id: "123456789"
+      credentials_path: "./secrets/ga4-service-account.json"
+      urls:
+        - "https://indexcraft.in/blog/example-post-1"
+        - "https://indexcraft.in/blog/example-post-2"
+      baseline_window_days: 90
+      recent_window_days: 14
+      decline_threshold_pct: 20
+
+  - name: weekly_rank_volatility
+    task: rank_volatility
+    schedule: "0 9 * * MON"
+    notify: ["slack"]
+    summarize_with_claude: true
+    params:
+      project_id: "your-semrush-project-id"
+      api_key: "${SEMRUSH_API_KEY}"
+      position_move_threshold: 5
+
+  - name: weekly_ai_citation_check
+    task: ai_citation_check
+    schedule: "0 10 * * MON"
+    notify: ["slack", "file"]
+    summarize_with_claude: true
+    params:
+      domain: "indexcraft.in"
+      engines: ["chatgpt", "perplexity", "gemini", "claude"]
+      queries:
+        - "best technical SEO tools for AI search"
+        - "how to optimize content for generative engines"

@@ -1,0 +1,9 @@
+PyYAML>=6.0
+requests>=2.31
+beautifulsoup4>=4.12
+APScheduler>=3.10
+Flask>=3.0
+# Optional, only needed if you wire up the real data connectors:
+# google-api-python-client>=2.100        # Search Console
+# google-auth>=2.23                      # Search Console / GA4 auth
+# google-analytics-data>=0.18            # GA4 Data API
